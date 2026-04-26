@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMP 2322 Web Server - Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .info {
+            background-color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .status {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .test-links a {
+            display: inline-block;
+            margin: 5px 10px 5px 0;
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .test-links a:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>COMP 2322 Multi-threaded Web Server</h1>
+    
+    <div class="info">
+        <p><strong>Server Status:</strong> <span class="status">Running</span></p>
+        <p><strong>Port:</strong> 8080</p>
+        <p><strong>Features:</strong></p>
+        <ul>
+            <li>Multi-threaded request handling</li>
+            <li>GET and HEAD methods</li>
+            <li>HTTP status codes (200, 304, 400, 403, 404)</li>
+            <li>Last-Modified / If-Modified-Since caching</li>
+            <li>Keep-alive and close connections</li>
+        </ul>
+    </div>
+    
+    <div class="info test-links">
+        <h2>Test Links</h2>
+        <a href="test.html">Test Page</a>
+        <a href="about.html">About Page</a>
+        <a href="info.txt">Text File</a>
+        <a href="style.css">CSS File</a>
+    </div>
+    
+    <div class="info">
+        <h2>Testing Instructions</h2>
+        <p>Use curl to test different features:</p>
+        <pre>
+# Test GET request
+curl http://127.0.0.1:8080/index.html
+
+# Test HEAD request
+curl -I http://127.0.0.1:8080/index.html
+
+# Test 404 error
+curl -i http://127.0.0.1:8080/missing.html
+
+# Test caching
+curl -I --header "If-Modified-Since: Sat, 25 Apr 2026 00:00:00 GMT" http://127.0.0.1:8080/index.html
+        </pre>
+    </div>
+</body>
+</html>

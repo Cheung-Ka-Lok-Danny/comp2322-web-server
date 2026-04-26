@@ -1,0 +1,15 @@
+COMP 2322 Web Server - Info Text File
+=====================================
+
+This is a plain text file served by the multi-threaded web server.
+
+Server Features:
+- Multi-threaded request handling
+- HTTP/1.1 protocol support
+- GET and HEAD methods
+- Proper status code responses
+
+Testing Notes:
+- Use curl to test different features
+- Check server.log for request logs
+- Try accessing different file types
